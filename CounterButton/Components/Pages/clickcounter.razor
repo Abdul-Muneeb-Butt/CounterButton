@@ -1,0 +1,78 @@
+﻿@page "/clickcounter"
+@rendermode InteractiveServer
+
+<h3>Click Counter</h3>
+
+<div class="card p-4 mt-3" style="max-width: 400px;">
+
+    <!-- One-way binding: displays the count -->
+    <p class="fs-4">
+        Current Count: <strong class="text-primary">@_count</strong>
+    </p>
+
+    <!-- Event handling: increment on click -->
+    <button class="btn btn-primary mb-3" @onclick="IncrementCount">
+        👆 Click Me!
+    </button>
+
+    <hr />
+
+    <!-- Two-way binding: manually set the count -->
+    <label class="form-label fw-bold">Set Count Manually:</label>
+    <div class="input-group" style="max-width: 200px;">
+        <button class="btn btn-outline-secondary" @onclick="Decrement">➖</button>
+        <input type="number"
+               value="@_count"
+               @oninput="OnCountChanged"
+               class="form-control text-center" />
+        <button class="btn btn-outline-secondary" @onclick="IncrementCount">➕</button>
+    </div>
+
+    <button class="btn btn-danger mt-3" @onclick="ResetCount">
+        🔄 Reset
+    </button>
+
+</div>
+
+<!-- Live status message -->
+<div class="mt-3">
+    @if (_count == 0)
+    {
+        <span class="badge bg-secondary">No clicks yet</span>
+    }
+    else if (_count < 5)
+    {
+        <span class="badge bg-info">Just getting started!</span>
+    }
+    else if (_count < 10)
+    {
+        <span class="badge bg-warning text-dark">Halfway there!</span>
+    }
+    else
+    {
+        <span class="badge bg-success">🎉 10+ clicks!</span>
+    }
+</div>
+
+@code {
+    private int _count = 0;
+
+    // Increment count by 1
+    private void IncrementCount() => _count++;
+
+    // Decrement count by 1 (minimum 0)
+    private void Decrement()
+    {
+        if (_count > 0) _count--;
+    }
+
+    // Reset count to 0
+    private void ResetCount() => _count = 0;
+
+    // Two-way: user types a number manually
+    private void OnCountChanged(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int val))
+            _count = val;
+    }
+}
